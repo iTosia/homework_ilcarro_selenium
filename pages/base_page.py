@@ -1,6 +1,7 @@
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support.ui import Select
 
 class BasePage:
     def __init__(self, driver:WebDriver):
@@ -25,3 +26,7 @@ class BasePage:
 
     def accept_alert(self):
         self.driver.switch_to.alert.accept()
+
+    def select_option(self, locator, option):
+        select_element = Select(self.driver.find_element(*locator))
+        select_element.select_by_visible_text(option)
