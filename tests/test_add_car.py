@@ -1,3 +1,4 @@
+import logging
 import random
 import string
 from faker import Faker
@@ -5,6 +6,8 @@ from faker import Faker
 from pages.add_car_page import AddCarPage
 from pages.login_page import LoginPage
 from models.car import Car
+
+logger = logging.getLogger(__name__)
 
 VALID_EMAIL = "manuel@gmail.com"
 VALID_PASSWORD = "Manuel12345$"
@@ -31,6 +34,7 @@ def test_add_car(driver):
 
     # Генерация случайного числа для поля "Car registration number"
     random_number = random.randint(1000, 1000000)
+    logger.debug(f"Checking the random number: {random_number}")
 
     car = Car(
         city="Tel Aviv",
@@ -63,6 +67,20 @@ def test_add_car(driver):
 
         about=fake.sentence(nb_words=5)
     )
+
+    logger.debug(f"Check the value of city: {car.city}")
+    logger.debug(f"Check the value of make: {car.make}")
+    logger.debug(f"Check the value of model: {car.model}")
+    logger.debug(f"Check the value of year: {car.year}")
+    logger.debug(f"Check the value of fuel: {car.fuel}")
+    logger.debug(f"Check the value of gear: {car.gear}")
+    logger.debug(f"Check the value of wheels_drive: {car.wheels_drive}")
+    logger.debug(f"Check the value of doors: {car.doors}")
+    logger.debug(f"Check the value of seats: {car.seats}")
+    logger.debug(f"Check the value of car_class: {car.car_class}")
+    logger.debug(f"Check the value of car_registration_number: {car.car_registration_number}")
+    logger.debug(f"Check the value of price: {car.price}")
+    logger.debug(f"Check the value of about: {car.about}")
 
     # Заполнить форму и сделать Submit
     add_car_page.fill_car_form(car)

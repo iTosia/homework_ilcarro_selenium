@@ -1,8 +1,10 @@
+import logging
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.common.exceptions import TimeoutException
-
 from pages.base_page import BasePage
+
+logger = logging.getLogger(__name__)
 
 class AddCarPage(BasePage):
     LET_CAR_WORK_LINK = (By.CSS_SELECTOR, ".navigation-link[href='/let-car-work']")
@@ -37,45 +39,59 @@ class AddCarPage(BasePage):
     )
 
     def open_add_car_page(self):
+        logger.info(f"Opening add-car form")
         self.click(self.LET_CAR_WORK_LINK)
 
     def fill_city(self, city):
+        logger.info(f"Filling city input: {city}")
         self.fill(self.CITY_INPUT, city)
 
     def fill_make(self, make):
+        logger.info(f"Filling make input: {make}")
         self.fill(self.MAKE_INPUT, make)
 
     def fill_model(self, model):
+        logger.info(f"Filling model input: {model}")
         self.fill(self.MODEL_INPUT, model)
 
     def fill_year(self, year):
+        logger.info(f"Filling year input: {year}")
         self.fill(self.YEAR_INPUT, year)
 
     def select_fuel(self, fuel):
+        logger.info(f"Filling fuel input: {fuel}")
         self.select_option(self.FUEL_SELECT, fuel)
 
     def select_gear(self, gear):
+        logger.info(f"Filling gear input: {gear}")
         self.select_option(self.GEAR_SELECT, gear)
 
     def select_wheels_drive(self, wheels_drive):
+        logger.info(f"Filling wheels drive input: {wheels_drive}")
         self.select_option(self.WHEELS_DRIVE_SELECT, wheels_drive)
 
     def fill_doors(self, doors):
+        logger.info(f"Filling doors input: {doors}")
         self.fill(self.DOORS_INPUT, doors)
 
     def fill_seats(self, seats):
+        logger.info(f"Filling seats input: {seats}")
         self.fill(self.SEATS_INPUT, seats)
 
     def fill_car_class(self, car_class):
+        logger.info(f"Filling car class input: {car_class}")
         self.fill(self.CAR_CLASS_INPUT, car_class)
 
     def fill_car_registration_number(self, car_registration_number):
+        logger.info(f"Filling car registration number input: {car_registration_number}")
         self.fill(self.CAR_REGISTRATION_NUMBER_INPUT, car_registration_number)
 
     def fill_price(self, price):
+        logger.info(f"Filling price input: {price}")
         self.fill(self.PRICE_INPUT, price)
 
     def fill_about(self, about):
+        logger.info(f"Filling about input: {about}")
         self.fill(self.ABOUT_TEXTAREA, about)
 
     def fill_car_form(self, car):
@@ -94,10 +110,12 @@ class AddCarPage(BasePage):
         self.fill_about(car.about)
 
     def submit_add_car(self):
+        logger.info(f"Submitting add car")
         self.click(self.SUBMIT_BTN)
 
     def is_form_cleared(self):
         # Проверка значения поля 'city' осталось "Tel Aviv"
+        logger.info(f"Checking the city input")
         city_value = self.driver.find_element(
             *self.CITY_INPUT
         ).get_property("value")
@@ -106,6 +124,7 @@ class AddCarPage(BasePage):
             return False
 
         # Проверка остальных полей на пустоту
+        logger.info(f"Checking other form inputs")
         for locator in self.FORM_FIELDS_TO_CHECK:
             field_value = self.driver.find_element(
                 *locator
