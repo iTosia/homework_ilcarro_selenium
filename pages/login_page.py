@@ -1,4 +1,6 @@
 import logging
+
+from selenium.common import TimeoutException
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support import expected_conditions
 from selenium.webdriver.support.wait import WebDriverWait
@@ -41,5 +43,5 @@ class LoginPage(BasePage):
                 expected_conditions.visibility_of_element_located(self.LOG_OUT_BTN)
             )
             return True
-        except TimeoutError:
+        except TimeoutException:
             return False
