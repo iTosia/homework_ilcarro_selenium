@@ -114,7 +114,7 @@ class AddCarPage(BasePage):
         self.click(self.SUBMIT_BTN)
 
     def is_form_cleared(self):
-        # Проверка значения поля 'city' осталось "Tel Aviv"
+        # The value of the 'city' field remains "Tel Aviv"
         logger.info(f"Checking the city input")
         city_value = self.driver.find_element(
             *self.CITY_INPUT
@@ -123,7 +123,7 @@ class AddCarPage(BasePage):
         if city_value != "Tel Aviv":
             return False
 
-        # Проверка остальных полей на пустоту
+        # Checking the remaining fields for emptiness
         logger.info(f"Checking other form inputs")
         for locator in self.FORM_FIELDS_TO_CHECK:
             field_value = self.driver.find_element(

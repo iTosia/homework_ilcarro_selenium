@@ -16,7 +16,7 @@ WHEELS_DRIVE_OPTIONS = ["FWD", "RWD", "AWD"]
 def test_add_car(driver, credentials):
     email, password = credentials
 
-    # Логин на сайт
+    # Website login
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
@@ -25,11 +25,11 @@ def test_add_car(driver, credentials):
     login_page.submit_login()
     login_page.success_login()
 
-    # Открыть страницу добавления авто
+    # Open the page for adding a vehicle
     add_car_page = AddCarPage(driver)
     add_car_page.open_add_car_page()
 
-    # Генерация случайного числа для поля "Car registration number"
+    # Generating a random number for the "Car registration number" field
     random_number = random.randint(1000, 1000000)
     logger.debug(f"Checking the random number: {random_number}")
 
@@ -79,11 +79,11 @@ def test_add_car(driver, credentials):
     logger.debug(f"Check the value of price: {car.price}")
     logger.debug(f"Check the value of about: {car.about}")
 
-    # Заполнить форму и сделать Submit
+    # Fill out the form and click Submit
     add_car_page.fill_car_form(car)
     add_car_page.submit_add_car()
 
-    # Проверка полей на пустоту и поля 'city' со значением "Tel Aviv"
+    # Checking fields for emptiness and the 'city' field for the value "Tel Aviv"
     assert add_car_page.wait_until_form_cleared(timeout=5), (
         "Car form was not cleared after submission "
         "or city field does not contain 'Tel Aviv'"
