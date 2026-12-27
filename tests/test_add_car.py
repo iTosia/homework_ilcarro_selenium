@@ -2,29 +2,26 @@ import logging
 import random
 import string
 from faker import Faker
-
 from pages.add_car_page import AddCarPage
 from pages.login_page import LoginPage
 from models.car import Car
 
 logger = logging.getLogger(__name__)
-
-VALID_EMAIL = "manuel@gmail.com"
-VALID_PASSWORD = "Manuel12345$"
-
 fake = Faker()
 
 FUEL_OPTIONS = ["Petrol", "Diesel", "Hybrid", "Electric"]
 GEAR_OPTIONS = ["Automatic", "Manual"]
 WHEELS_DRIVE_OPTIONS = ["FWD", "RWD", "AWD"]
 
-def test_add_car(driver):
+def test_add_car(driver, credentials):
+    email, password = credentials
+
     # Логин на сайт
     login_page = LoginPage(driver)
 
     login_page.open_login_form()
-    login_page.fill_email(VALID_EMAIL)
-    login_page.fill_password(VALID_PASSWORD)
+    login_page.fill_email(email)
+    login_page.fill_password(password)
     login_page.submit_login()
     login_page.success_login()
 
