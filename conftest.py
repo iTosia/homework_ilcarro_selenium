@@ -63,3 +63,11 @@ def save_screenshot_on_failure(request, driver):
     logger.error("Test failed: %s", request.node.nodeid)
     if driver.save_screenshot(str(screenshot_path)):
         logger.info(f"Screenshot saved: %s", screenshot_path)
+
+def pytest_collection_modifyitems(items):
+    order = ["test_login.py", "test_add_car.py"]
+    items.sort(
+        key=lambda item: order.index(item.path.name)
+        if item.path.name in order
+        else len(order)
+    )
